@@ -7,10 +7,14 @@ A Pi package with custom extensions, skills, and themes.
 This package collects Pi extensions, skills, and themes in one repo.
 
 ### Extensions
+- `commit-agent` — `/commit-agent` runs a focused Pi subprocess to apply the commit-style skill; copy `extensions/commit-agent.yaml` to `~/.pi/agent/commit-agent.yaml` to customize model, skill path, session, and extension toggles
 - `command-browser` — browse built-in commands, extension commands, skills, and prompts from a picker UI
+- `grep-rg` — ripgrep-backed `grep` override with compact Pi-style previews
+- `rename-tab` — automatically update the terminal tab title based on the session name
 - `theme-cycler` — choose a theme from inside Pi and persist it to settings
-- `tool-preview` — replace built-in tool previews with shorter, more readable summaries
+- `tool-preview` — replace built-in tool previews with shorter summaries, lightweight token counts, and configurable tool shell styling
 - `turn-timing` — show a timing breakdown after each agent turn
+- `xc-mcp` — auto-activate a trimmed xc-mcp bridge in Xcode repos for build/run, screenshots, and macOS UI automation
 
 ### Skills
 - `commit-style` — split changes into logical commits and write plain-language commit messages

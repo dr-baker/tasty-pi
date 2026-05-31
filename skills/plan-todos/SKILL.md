@@ -1,16 +1,18 @@
 ---
 name: plan-todos
-description: Use this skill whenever a task needs a written plan, a todo list, or progress tracking in this repo. It defines where plan files live, the required plan structure, and how todos must be updated during implementation.
+description: Use this skill for large multistep feature buildouts or refactors, or when the user explicitly requests a written plan, todo list, or progress tracking. Do not use it for work that can be done with a few edits or for work that is already done.
 ---
 
 # Plan Todos
 
-Use this skill whenever you create or maintain a written plan for work in this repository.
+Use this skill for large multistep feature buildouts or refactors, or when the user explicitly asks for a written plan, todo list, or progress tracking.
+
+Do not use this skill for work that can be completed with a few edits, or for work that is already done.
 
 ## Priority
 
-- In this repo, use this skill instead of the agent's default plan tool when you need task tracking or a written implementation plan.
-- The plan file in `plans/` is the working source of truth.
+- In this repo, use this skill instead of the agent's default plan tool only when task tracking or a written implementation plan is genuinely needed.
+- The plan file in `plans/` is the working source of truth for large active efforts.
 
 ## File Location
 
