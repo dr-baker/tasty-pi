@@ -1,0 +1,9 @@
+# Copy to ~/.pi/agent/commit-agent.yaml to customize /commit-agent.
+model:
+  provider: openai-codex # Pi provider for the subprocess.
+  name: gpt-5.4-mini # Model passed to --model.
+  thinking: low # Reasoning level: off, minimal, low, medium, high, xhigh.
+
+commitSkillPath: ./skills/commit-style/SKILL.md # Absolute, ~/..., or cwd-relative path to the commit skill.
+noSession: true # Pass --no-session so commit runs do not persist subprocess chat history.
+noExtensions: true # Pass --no-extensions so the subprocess stays focused and avoids extension recursion.
