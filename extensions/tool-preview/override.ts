@@ -3,6 +3,7 @@ import { Text } from "@mariozechner/pi-tui";
 import { ToolPreviewConfigStore } from "./config.ts";
 import { formatCall, formatResult, summarizeNormalizedResult } from "./format.ts";
 import { extractTextContent } from "./preview.ts";
+import { countPreviewTokens } from "./token-counts.ts";
 import type { ToolAdapter, ToolStatus } from "./types.ts";
 
 const definitionCache = new Map<string, Map<string, ReturnType<ToolAdapter["createToolDefinition"]>>>();
@@ -37,6 +38,9 @@ function buildPartialResult(adapter: ToolAdapter, result: any) {
 		text,
 		warnings: buildPartialWarnings(result.details),
 		previewDirection: adapter.defaultSettings?.direction,
+		tokens: {
+			readTokens: countPreviewTokens(text),
+		},
 	};
 }
 
@@ -48,6 +52,11 @@ export function registerToolPreviewOverrides(pi: ExtensionAPI, configStore: Tool
 			name: initialDefinition.name,
 			label: initialDefinition.label,
 			description: initialDefinition.description,
+			// Some built-ins, notably edit, use renderShell: "self" so their own
+			// renderer can manage backgrounds. This extension replaces those renderers
+			// with plain Text components, so force Pi's default Box shell back on;
+			// otherwise completed edit rows render without success/error colors.
+			renderShell: "default",
 			promptSnippet: initialDefinition.promptSnippet,
 			promptGuidelines: initialDefinition.promptGuidelines,
 			parameters: initialDefinition.parameters,

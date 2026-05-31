@@ -9,9 +9,6 @@ const DEFAULT_SETTINGS: ToolPreviewSettings = {
 	expandedLines: 20,
 	commandMaxChars: 96,
 	direction: "head",
-	paddingX: 0,
-	paddingY: 0,
-	outerSpacing: 0,
 };
 
 export const TOOL_PREVIEW_CONFIG_PATH = join(homedir(), ".pi", "agent", "tool-preview-lengths.yaml");
@@ -33,18 +30,11 @@ function normalizePartialSettings(input: unknown): Partial<ToolPreviewSettings> 
 	const expandedLines = normalizeNumber(raw.expandedLines ?? raw.expanded_lines);
 	const commandMaxChars = normalizeNumber(raw.commandMaxChars ?? raw.command_max_chars);
 	const direction = isDirection(raw.direction) ? raw.direction : undefined;
-	const paddingX = normalizeNumber(raw.paddingX ?? raw.padding_x);
-	const paddingY = normalizeNumber(raw.paddingY ?? raw.padding_y);
-	const outerSpacing = normalizeNumber(raw.outerSpacing ?? raw.outer_spacing);
-
 	return {
 		...(collapsedLines === undefined ? {} : { collapsedLines }),
 		...(expandedLines === undefined ? {} : { expandedLines }),
 		...(commandMaxChars === undefined ? {} : { commandMaxChars }),
 		...(direction === undefined ? {} : { direction }),
-		...(paddingX === undefined ? {} : { paddingX }),
-		...(paddingY === undefined ? {} : { paddingY }),
-		...(outerSpacing === undefined ? {} : { outerSpacing }),
 	};
 }
 
@@ -53,18 +43,11 @@ function finalizeSettings(input: Partial<ToolPreviewSettings>): ToolPreviewSetti
 	const expandedLines = input.expandedLines ?? DEFAULT_SETTINGS.expandedLines;
 	const commandMaxChars = input.commandMaxChars ?? DEFAULT_SETTINGS.commandMaxChars;
 	const direction = input.direction ?? DEFAULT_SETTINGS.direction;
-	const paddingX = input.paddingX ?? DEFAULT_SETTINGS.paddingX;
-	const paddingY = input.paddingY ?? DEFAULT_SETTINGS.paddingY;
-	const outerSpacing = input.outerSpacing ?? DEFAULT_SETTINGS.outerSpacing;
-
 	return {
 		collapsedLines,
 		expandedLines: Math.max(expandedLines, collapsedLines),
 		commandMaxChars: Math.max(12, commandMaxChars),
 		direction,
-		paddingX,
-		paddingY,
-		outerSpacing,
 	};
 }
 
@@ -97,11 +80,15 @@ export class ToolPreviewConfigStore {
 	}
 
 	getToolSettings(toolName: string, adapterDefaults?: Partial<ToolPreviewSettings>): ToolPreviewSettings {
+		const aliasName = toolName === "rg" ? "grep" : toolName === "grep" ? "rg" : undefined;
+		const toolConfig =
+			this.config.tools?.[toolName] ?? (aliasName ? this.config.tools?.[aliasName] : undefined);
+
 		const merged = {
 			...DEFAULT_SETTINGS,
 			...normalizePartialSettings(adapterDefaults),
 			...normalizePartialSettings(this.config.defaults),
-			...normalizePartialSettings(this.config.tools?.[toolName]),
+			...normalizePartialSettings(toolConfig),
 		};
 
 		return finalizeSettings(merged);

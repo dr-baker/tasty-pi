@@ -11,9 +11,6 @@ export type ToolPreviewSettings = {
 	expandedLines: number;
 	commandMaxChars: number;
 	direction: PreviewDirection;
-	paddingX: number;
-	paddingY: number;
-	outerSpacing: number;
 };
 
 export type ToolPreviewConfigFile = {
@@ -31,6 +28,11 @@ export type SummaryToken = {
 	tone?: SummaryTone;
 };
 
+export type TokenPreviewUsage = {
+	writeTokens?: number;
+	readTokens?: number;
+};
+
 export type ToolStatus = "success" | "error" | "partial";
 
 export type NormalizedToolResult = {
@@ -40,6 +42,7 @@ export type NormalizedToolResult = {
 	text?: string;
 	warnings?: string[];
 	previewDirection?: PreviewDirection;
+	tokens?: TokenPreviewUsage;
 };
 
 export type PreviewSlice = {

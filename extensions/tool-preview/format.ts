@@ -7,6 +7,7 @@ import type {
 	ToolStatus,
 	ToolSummary,
 } from "./types.ts";
+import { formatPreviewTokenLabels } from "./token-counts.ts";
 import { pluralize, slicePreview, truncateInline } from "./preview.ts";
 
 function tone(theme: any, value: SummaryToken): string {
@@ -81,7 +82,7 @@ export function summarizeNormalizedResult(
 			text: normalized.primaryLabel,
 			tone: statusTone(normalized.status),
 		},
-		secondaryLabels: normalized.secondaryLabels ?? [],
+		secondaryLabels: [...formatPreviewTokenLabels(normalized.tokens), ...(normalized.secondaryLabels ?? [])],
 		warnings: (normalized.warnings ?? []).map((warning) => ({ text: warning, tone: "warning" })),
 		preview,
 	};

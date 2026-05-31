@@ -1,7 +1,18 @@
 import type { PreviewDirection, PreviewSlice } from "./types.ts";
 
+// Tool output occasionally contains terminal control sequences from commands that
+// auto-enable color/progress output. The preview renderer later wraps those lines
+// in Pi theme ANSI codes and may truncate/slice them. Leaving user-output ANSI in
+// place can cut an escape sequence or keep a style active across the rest of the
+// tool row, which shows up as corrupted colors/backgrounds in following calls.
+const ANSI_ESCAPE_PATTERN = /[\u001B\u009B][[\]()#;?]*(?:(?:(?:[a-zA-Z\d]*(?:;[a-zA-Z\d]*)*)?\u0007)|(?:(?:\d{1,4}(?:;\d{0,4})*)?[\dA-PR-TZcf-nq-uy=><~]))/g;
+
+export function stripAnsi(text: string | undefined | null): string {
+	return (text ?? "").replace(ANSI_ESCAPE_PATTERN, "");
+}
+
 export function normalizeText(text: string | undefined | null): string {
-	return (text ?? "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+	return stripAnsi(text).replace(/\r\n/g, "\n").replace(/\r/g, "\n");
 }
 
 export function extractTextContent(content: Array<{ type: string; text?: string }> | undefined): string {
