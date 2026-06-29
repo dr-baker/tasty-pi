@@ -1,0 +1,7 @@
+interface:
+  display_name: "Commit Agent"
+  short_description: "Delegate commit splitting and messages"
+  default_prompt: "Use $commit-agent to delegate commit grouping and commit messages to a GPT-5.5 low subagent."
+
+policy:
+  allow_implicit_invocation: true
